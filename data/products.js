@@ -15,6 +15,22 @@ const products = [
     ]
   },
   {
+    id: "Ac2837e9-5325-403b-c7cf-57fde044a955",
+    image: "images/products/blame_cover_pnl.jpg",
+    name: "Blame! Issue #1:  Master Edition",
+    rating: {
+      stars: 5,
+      count: 2470
+    },
+    priceCents: 1999,
+    keywords: [
+      "blame!",
+      "comic",
+      "graphic novel",
+      "art"
+    ]
+  },
+  {
     id: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
     image: "images/products/intermediate-composite-basketball.jpg",
     name: "Intermediate Size Basketball",
@@ -58,6 +74,22 @@ const products = [
       "toaster",
       "kitchen",
       "appliances"
+    ]
+  },
+  {
+    id: "Gc2847e9-5225-703f-c7af-57fde044a935",
+    image: "images/products/berzerk_cover_pnl.jpg",
+    name: "Berserk Graphic Novel",
+    rating: {
+      stars: 4,
+      count: 1900
+    },
+    priceCents: 1475,
+    keywords: [
+      "berzerk",
+      "comic",
+      "graphic novel",
+      "art"
     ]
   },
   {
@@ -655,6 +687,22 @@ const products = [
       "hoodies",
       "apparel",
       "mens"
+    ]
+  },
+  {
+    id: "Ac2847e9-5325-403f-c7cf-57fde044a955",
+    image: "images/products/watchmen.jpg",
+    name: "Watchmen Graphic Novel",
+    rating: {
+      stars: 4.5,
+      count: 25
+    },
+    priceCents: 1699,
+    keywords: [
+      "watcmen",
+      "comic",
+      "graphic novel",
+      "art"
     ]
   }
 ];
