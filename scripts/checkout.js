@@ -1,8 +1,9 @@
-import {cart, removeFromCart} from '../data/cart.js';
+import {cart, removeFromCart, calculateCartQuantity, updateQuantity} from '../data/cart.js';
 import {products} from '../data/products.js'
 import { formatCurrency } from './utils/money.js';
 
 
+updateCartQuantity();
 
 let cartSummaryHTML ='';
 
@@ -36,11 +37,13 @@ cart.forEach((cartItem) => {
           </div>
           <div class="product-quantity">
             <span>
-              Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+              Quantity: <span class="quantity-label js-quantity-label-${matchingproduct.id}">${cartItem.quantity}</span>
             </span>
-            <span class="update-quantity-link link-primary js-update-link">
+            <span class="update-quantity-link link-primary js-update-link" data-product-id="${matchingproduct.id}">
               Update
             </span>
+            <input class="quantity-input js-quantity-input-${matchingproduct.id}"></input>
+            <span class="save-quantity-link js-save-quantity-link link-primary" data-product-id="${matchingproduct.id}">Save</span>
             <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingproduct.id}">
               Delete
             </span>
@@ -107,5 +110,60 @@ document.querySelectorAll('.js-delete-link')
 
       const container = document.querySelector(`.js-cart-item-container-${productId}`);
       container.remove();
+      updateCartQuantity();
     });
   });
+
+
+
+function updateCartQuantity() {
+
+  const cartQuantity = calculateCartQuantity();
+
+  document.querySelector('.js-return-to-home')
+  .innerHTML =` ${cartQuantity} Items`;
+}
+
+updateCartQuantity();
+
+document.querySelectorAll('.js-update-link')
+  .forEach((link) => {
+    link.addEventListener('click', () => {
+      const productId = link.dataset.productId;
+      
+      const container = document.querySelector(`.js-cart-item-container-${productId}`);
+      
+      container.classList.add('is-editing-quantity');
+    });
+  });
+
+document.querySelectorAll('.js-save-quantity-link')
+  .forEach((link) => {
+    const productId = link.dataset.productId;
+    const inputQuantity = document.querySelector(`.js-quantity-input-${productId}`);
+    
+    link.addEventListener('click', () => {
+      handleUpdateQuantity(productId, inputQuantity);
+    });
+    inputQuantity.addEventListener('keydown', (event) => {
+      if(event.key === 'Enter') {
+       handleUpdateQuantity(productId, inputQuantity); 
+      }
+    })
+  });
+function handleUpdateQuantity (productId, inputQuantity) {
+  const newQuantity = Number(inputQuantity.value);
+
+    if (newQuantity <= 0 || newQuantity >= 1000) {
+      alert('Quantity must be at lease 1 and less than 1000');
+      return;
+    }
+  updateQuantity(productId, newQuantity);
+      
+  const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
+        quantityLabel.innerHTML = newQuantity;
+
+  updateCartQuantity();
+  const container = document.querySelector(`.js-cart-item-container-${productId}`);
+  container.classList.remove('is-editing-quantity');
+}
