@@ -24,6 +24,7 @@ function saveToStorage() {
 
 export function  addToCart(productId) {
   let matchingItem;
+  
 
     cart.forEach((cartItem) => {
       if (productId === cartItem.productId) {
@@ -31,17 +32,12 @@ export function  addToCart(productId) {
       }
     });
 
-    let quantity
-    const itemQuantity = document.querySelector(`.js-quantity-selector-${productId}`);
-     if (itemQuantity === null) {
-       quantity = 0;
-     } else{
-      quantity = Number(itemQuantity.value);
-     } 
+    
         
-
+  
     if (matchingItem){
-      matchingItem.quantity += quantity;
+      console.log(matchingItem);     
+      matchingItem.quantity += 1;
     } 
     else {
         cart.push({
