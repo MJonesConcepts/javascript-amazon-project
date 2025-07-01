@@ -58,6 +58,7 @@ export function calculateCartQuantity() {
     });
 
     return cartQuantity
+
 }
 
 export function removeFromCart (productId) {

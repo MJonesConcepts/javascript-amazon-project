@@ -23,7 +23,7 @@ export function renderOrderSummary () {
     const dateString = calculateDeliveryDate(deliveryOption);
 
     cartSummaryHTML += `
-      <div class="cart-item-container js-cart-item-container-${matchingproduct.id}">
+      <div class="cart-item-container js-cart-item-container js-cart-item-container-${matchingproduct.id}">
         <div class="delivery-date">
           Delivery date: ${dateString}
         </div>
@@ -39,7 +39,7 @@ export function renderOrderSummary () {
             <div class="product-price">
               $${formatCurrency(matchingproduct.priceCents)} 
             </div>
-            <div class="product-quantity">
+            <div class="product-quantity js-product-quantity-${matchingproduct.id}">
               <span>
                 Quantity: <span class="quantity-label js-quantity-label-${matchingproduct.id}">${cartItem.quantity}</span>
               </span>
@@ -48,7 +48,7 @@ export function renderOrderSummary () {
               </span>
               <input class="quantity-input js-quantity-input-${matchingproduct.id}"></input>
               <span class="save-quantity-link js-save-quantity-link link-primary" data-product-id="${matchingproduct.id}">Save</span>
-              <span class="delete-quantity-link link-primary js-delete-link" data-product-id="${matchingproduct.id}">
+              <span class="delete-quantity-link link-primary js-delete-link js-delete-link-${matchingproduct.id}" data-product-id="${matchingproduct.id}">
                 Delete
               </span>
             </div>
@@ -124,13 +124,13 @@ export function renderOrderSummary () {
     });
   });
 
-    function updateCartQuantity() {
+   function updateCartQuantity() {
 
     const cartQuantity = calculateCartQuantity();
 
-    renderCheckoutHeader()
+      renderCheckoutHeader();
+    
   }
-
   updateCartQuantity();
 
   document.querySelectorAll('.js-update-link')
