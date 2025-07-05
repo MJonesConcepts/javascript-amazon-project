@@ -33,10 +33,10 @@ export function renderOrderSummary () {
             src="${matchingproduct.image}">
 
           <div class="cart-item-details">
-            <div class="product-name">
+            <div class="product-name js-product-name-${matchingproduct.id}">
               ${matchingproduct.name}
             </div>
-            <div class="product-price">
+            <div class="product-price js-product-price-${matchingproduct.id}">
               $${formatCurrency(matchingproduct.priceCents)} 
             </div>
             <div class="product-quantity js-product-quantity-${matchingproduct.id}">
@@ -77,17 +77,17 @@ export function renderOrderSummary () {
 
       html +=
       `
-      <div class="delivery-option js-delivery-option" data-product-id="${matchingproduct.id}"
+      <div class="delivery-option js-delivery-option js-delivery-option-${matchingproduct.id}-${deliveryOption.id}" data-product-id="${matchingproduct.id}"
       data-delivery-option-id="${deliveryOption.id}">
         <input type="radio" 
           ${isChecked ? 'checked' : ''}
-          class="delivery-option-input"
+          class="delivery-option-input js-delivery-option-input-${matchingproduct.id}-${deliveryOption.id}"
           name="delivery-option-${matchingproduct.id}">
         <div>
-          <div class="delivery-option-date">
+          <div class="delivery-option-date js-delivery-option-date-${matchingproduct.id}-${deliveryOption.id}">
             ${dateString}
           </div>
-          <div class="delivery-option-price">
+          <div class="delivery-option-price js-delivery-option-price-${matchingproduct.id}-${deliveryOption.id}">
             ${priceString} Shipping
           </div>
         </div>

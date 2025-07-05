@@ -1,6 +1,8 @@
 import * as CheckoutHeaderModule from '../../scripts/checkout/checkoutHeader.js';
 import { renderOrderSummary } from "../../scripts/checkout/orderSummary.js";
 import {loadFromStorage,cart} from "../../data/cart.js";
+import { deliveryOptions } from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from '../../scripts/checkout/paymentSummary.js';
 
 
 describe('test suite: renderOrderSummary', () => {
@@ -36,19 +38,28 @@ describe('test suite: renderOrderSummary', () => {
         renderOrderSummary();
     });
 
+    afterEach(() => {
+         document.querySelector('.js-test-container').innerHTML = '';
+    });
+
     it('displays the cart', () => {
         expect(
             document.querySelectorAll('.js-cart-item-container').length
         ).toEqual(2);
         expect(
             document.querySelector(`.js-product-quantity-${productId1}`).innerText
-        ).toContain('Quantity: 2')
+        ).toContain('Quantity: 2');
 
         expect(
             document.querySelector(`.js-product-quantity-${productId2}`).innerText
-        ).toContain('Quantity: 1')
+        ).toContain('Quantity: 1');
 
-        document.querySelector('.js-test-container').innerHTML = '';
+        expect(
+            document.querySelector(`.js-product-name-${productId1}`).innerText).toEqual('Black and Gray Athletic Cotton Socks - 6 Pairs');
+
+        expect(
+            document.querySelector(`.js-product-price-${productId1}`).innerText).toContain('$');
+
     });
 
     it('removes a product', () => { 
@@ -64,9 +75,22 @@ describe('test suite: renderOrderSummary', () => {
         ).not.toEqual(null);
 
         expect(cart.length).toEqual(1);
-        expect(cart[0].productId).toEqual(productId2);
+        expect(cart[0].productId).toEqual(productId2)
 
-        document.querySelector('.js-test-container').innerHTML = '';
+    });
+    it('updates the delivery option', () => {
+    
+            document.querySelector(`.js-delivery-option-${productId1}-3`).click();
+            expect(document.querySelector(`.js-delivery-option-input-${productId1}-3`).checked).toEqual(true);
 
+            expect(
+            document.querySelectorAll('.js-cart-item-container').length
+            ).toEqual(2);
+            expect(cart[0].productId).toEqual(productId1);
+            expect(cart[0].deliveryOptionId).toEqual('3');
+            expect(document.querySelector('.js-payment-shipping').innerText).toEqual('$14.98');
+            expect(document.querySelector('.js-payment-total').innerText).toEqual('$63.50');
+
+        
     });
 });

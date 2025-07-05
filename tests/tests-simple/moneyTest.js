@@ -28,3 +28,10 @@ if (formatCurrency(2000.4) === '20.00') {
 } else {
   console.log('Failed');
 }
+
+console.log('works with negatives');
+if (formatCurrency(-200) === '-2.00') {
+  console.log('Passed');
+} else {
+  console.log('Failed');
+}
