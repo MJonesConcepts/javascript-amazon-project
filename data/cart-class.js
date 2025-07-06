@@ -1,9 +1,11 @@
+import {validDeliveryOption} from './deliveryOptions.js'
+
 class Cart {
     cartItems;
     localStorageKey;
 
     constructor(localStorageKey) {
-        this.locoalStorageKey = localStorageKey;
+        this.localStorageKey = localStorageKey;
         this.loadFromStorage();
     }
     loadFromStorage() {
@@ -110,14 +112,12 @@ class Cart {
     }
 }
 
-import {validDeliveryOption} from './deliveryOptions.js';
-
 const cart = new Cart('cart-oop');
 const businessCart = new Cart('cart-business');
 
 console.log(cart);
 console.log(businessCart);
-console.log(businessCart instanceof Cart);
+
 
 
 
