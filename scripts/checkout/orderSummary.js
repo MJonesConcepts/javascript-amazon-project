@@ -1,4 +1,4 @@
-import {cart, removeFromCart, calculateCartQuantity, updateQuantity, updateDeliveryOption} from '../../data/cart.js';
+import {cart} from '../../data/cart-class.js'
 import {products, getProduct} from '../../data/products.js'
 import formatCurrency from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
@@ -11,7 +11,7 @@ import { renderCheckoutHeader } from './checkoutHeader.js';
 export function renderOrderSummary () {
   let cartSummaryHTML ='';
 
-  cart.forEach((cartItem) => {
+  cart.cartItems.forEach((cartItem) => {
     const productId = cartItem.productId;
 
     const matchingproduct = getProduct(productId);
@@ -104,7 +104,7 @@ export function renderOrderSummary () {
     .forEach((link) => {
       link.addEventListener('click', () => {
         const productId = link.dataset.productId;
-        removeFromCart(productId);
+        cart.removeFromCart(productId);
 
         const container = document.querySelector(`.js-cart-item-container-${productId}`);
         container.remove();
@@ -118,7 +118,7 @@ export function renderOrderSummary () {
     .forEach((element)=> {
     element.addEventListener('click', () => {
       const {productId, deliveryOptionId} = element.dataset;
-      updateDeliveryOption(productId, deliveryOptionId);
+      cart.updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
       renderPaymentSummary();
     });
@@ -126,7 +126,11 @@ export function renderOrderSummary () {
 
    function updateCartQuantity() {
 
-    const cartQuantity = calculateCartQuantity();
+    let cartQuantity = 0;
+
+  cart.cartItems.forEach((cartItem) =>{
+    cartQuantity += cartItem.quantity;
+  });
 
       renderCheckoutHeader();
     
@@ -166,13 +170,13 @@ export function renderOrderSummary () {
         alert('Quantity must be at lease 1 and less than 1000');
         return;
       }
-    updateQuantity(productId, newQuantity);
+    cart.updateQuantity(productId, newQuantity);
         
     const quantityLabel = document.querySelector(`.js-quantity-label-${productId}`);
           quantityLabel.innerHTML = newQuantity;
 
-    updateCartQuantity();
-    renderPaymentSummary();
+    cart.updateCartQuantity();
+    cart.renderPaymentSummary();
     const container = document.querySelector(`.js-cart-item-container-${productId}`);
     container.classList.remove('is-editing-quantity');
   }

@@ -1,6 +1,6 @@
 import {validDeliveryOption} from './deliveryOptions.js'
 
-class Cart {
+export class Cart {
     cartItems;
     #localStorageKey;
 
@@ -112,12 +112,8 @@ class Cart {
     }
 }
 
-const cart = new Cart('cart-oop');
+export const cart = new Cart('cart-oop');
 const businessCart = new Cart('cart-business');
-
-console.log(cart);
-console.log(businessCart);
-
 
 
 
