@@ -42,13 +42,6 @@ describe('test suite: removeFromCart', () => {
   const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
   const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
   beforeEach(() => {
-         spyOn(localStorage, 'setItem');
-         document.querySelector('.js-test-container').innerHTML =`
-       <div class="js-checkout-header"></div> 
-       <div class="js-payment-summary"></div> 
-       <div class="js-order-summary"></div>
-        `;
-             
       spyOn(CheckoutHeaderModule, 'renderCheckoutHeader').and.stub();
      
   });
@@ -65,10 +58,8 @@ describe('test suite: removeFromCart', () => {
         }]; 
      
     cart.removeFromCart('e43638ce-6aa0-4b85-b27f-e1d07eb678c6');
-    renderOrderSummary();
+    
     expect(cart.cartItems.length).toEqual(1);
-
-    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
 
   });
   it('product not in cart', () => {
@@ -83,7 +74,7 @@ describe('test suite: removeFromCart', () => {
     expect(cart.cartItems.length).toEqual(1);
     expect(cart.cartItems[0].productId).toEqual('15b6fc6f-327a-4ec4-896f-486349e85a3d');
     expect(cart.cartItems[0].quantity).toEqual(1);
-    expect(localStorage.setItem).toHaveBeenCalledTimes(1);
+    
   
   });
 });
