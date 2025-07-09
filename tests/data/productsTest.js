@@ -1,10 +1,15 @@
-import { getProduct, Product, Appliance, Clothing } from "../../data/products.js";
+import { getProduct, Product, Appliance, Clothing, loadProducts, products } from "../../data/products.js";
 
 describe('test Suite: getProduct', () => {
+    beforeAll((done) => {
+        loadProducts(() => {
+            done()
+        });
+       
+    });
     it('finds matching product of entered ID', () => {
-        let matchingProduct = getProduct("Ac2837e9-5325-403b-c7cf-57fde044a955");
-        console.log(matchingProduct);
-        expect(matchingProduct.rating.stars).toEqual(5);
+        let matchingProduct = getProduct("15b6fc6f-327a-4ec4-896f-486349e85a3d");
+        expect(matchingProduct.rating.stars).toEqual(4);
     });
 });
 
