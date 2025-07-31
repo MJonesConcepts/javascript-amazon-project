@@ -131,9 +131,8 @@ export function loadProductsFetch() {
       }
     return new Product(productDetails);
     });
-    console.log('load products');
     
-  }).catch(()=> {
+  }).catch((error)=> {
     console.log('unexpected error: please try again later.');
   });
 
@@ -165,7 +164,7 @@ export function loadProducts(fun) {
     fun();
   });
 
-  xhr.addEventListener('error', (erro) => {
+  xhr.addEventListener('error', (error) => {
     console.log('unexpected error: please try again later.');
   });
 
