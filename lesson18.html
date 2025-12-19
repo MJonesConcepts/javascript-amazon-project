@@ -26,11 +26,32 @@
         */
         
         async function getGreeting() {
-            const response = await   fetch( 'https://supersimplebackend.dev/greeting');
-            const text = await response.text();
-            console.log(text);
-        }
-        getGreeting();
+            try {
+                 const response = await   fetch( 'https://supersimplebackend.dev/greeting', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                       
+                    },
+                       
+                    }); 
+                    
+                    if  (response.status >= 400) {
+                            throw response;
+                        }
+                            const text = await response.text();
+                            console.log(text);
+                        }catch (error){
+                            if (error.status === 400) {
+                                console.log('Network error. Please try again later.')
+                            } else {
+                                 console.log('unexpected error. Try again later.')
+                            }
+               
+            }
+       
+            } 
+            getGreeting();
     </script>
 </body>
 </html>

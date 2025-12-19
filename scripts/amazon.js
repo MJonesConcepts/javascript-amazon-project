@@ -75,6 +75,7 @@ function renderproductsGrid() {
       cartQuantity += cartItem.quantity;
     });
     
+    
     document.querySelector('.js-cart-quantity')
       .innerHTML = cartQuantity;
   };
@@ -105,7 +106,9 @@ function renderproductsGrid() {
       
       cart.addToCart(productId);
       updateCartQuantity();
+     
       addMessege(productId);
+      
     });
   });
 }
